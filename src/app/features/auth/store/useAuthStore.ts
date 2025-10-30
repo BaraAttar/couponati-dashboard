@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { AdminType } from "../types/admin.model";
+import { AdminType } from "../types/adminType";
 
 interface AuthState {
     user: AdminType | null;
