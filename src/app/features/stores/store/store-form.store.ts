@@ -15,7 +15,6 @@ interface StoreFormState {
 export const useStoreFormStore = create<StoreFormState>()((set) => ({
     mode: "empty",
     storeId: null,
-    storeBody: null,
 
     setEmpty: () => set({ mode: "empty", storeId: null }),
     setCreate: () => set({ mode: "create", storeId: null }),

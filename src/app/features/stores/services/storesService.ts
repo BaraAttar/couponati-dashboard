@@ -39,7 +39,7 @@ export async function postStore(body: StoreFormData, cookie: string): Promise<Ap
 
 export const updateStore = async (body: UpdateStoreBody, token: string) => {
     const { data } = await axios.put(
-        `${API_URL}/admin/stores/${body.id}`,
+        `${API_URL}/admin/store/${body.id}`,
         body,
         {
             headers: {
@@ -47,6 +47,5 @@ export const updateStore = async (body: UpdateStoreBody, token: string) => {
             },
         }
     );
-
     return data;
 };

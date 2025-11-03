@@ -6,7 +6,7 @@ import { useDebouncedCallback } from 'use-debounce';
 import { LoaderCircleIcon, SearchIcon } from 'lucide-react'
 
 import { Input } from '@/components/ui/input'
-import { useStoresController } from '../hooks/useStoresController';
+import { useStoresController } from '../../hooks/useStoresController';
 
 
 export default function SearchBar() {

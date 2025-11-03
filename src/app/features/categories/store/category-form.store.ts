@@ -1,11 +1,23 @@
 import { create } from "zustand";
 
+type CategoryFormMode = "empty" | "create" | "update";
+
+
 interface CategoryFormState {
-    isEmpty: boolean;
-    setIsEmpty: (val: boolean) => void;
+    mode: CategoryFormMode;
+    categoryId: string | null;
+
+    setEmpty: () => void;
+    setCreate: () => void;
+    setUpdate: (storeId: string) => void;
 }
 
 export const useCategoryFormStore = create<CategoryFormState>()((set) => ({
-    isEmpty: true,
-    setIsEmpty: (val) => set({ isEmpty: val }),
+    mode: "empty",
+    categoryId: null,
+
+
+    setEmpty: () => set({ mode: "empty", categoryId: null }),
+    setCreate: () => set({ mode: "create", categoryId: null }),
+    setUpdate: (categoryId) => set({ mode: "update", categoryId }),
 }));

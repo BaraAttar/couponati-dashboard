@@ -15,8 +15,8 @@ import {
     CommandList
 } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { useCategoriesController } from '../../categories/hooks/useCategoriesController'
-import { useCategoriesListStore } from '../../categories/store/categories-list.store'
+import { useCategoriesController } from '../../../categories/hooks/useCategoriesController'
+import { useCategoriesListStore } from '../../../categories/store/categories-list.store'
 
 // const frameworks = [
 //     { _id: 'react', name: 'React' },

@@ -8,10 +8,10 @@ import {
     EmptyTitle,
 } from "@/components/ui/empty"
 import AnimationButton from '@/components/ui/button-tap-animation'
-import { useStoreFormStore } from '../store/store-form.store'
+import { useStoreFormStore } from '../../store/store-form.store'
 
 export function EmptyPlaceholder() {
-    const { setIsEmpty } = useStoreFormStore()
+    const { setCreate } = useStoreFormStore()
     return (
         <Empty className="bg-card">
             <EmptyHeader>
@@ -22,7 +22,7 @@ export function EmptyPlaceholder() {
             </EmptyHeader>
             <EmptyContent>
                 <AnimationButton
-                    onClick={() => setIsEmpty(false)}
+                    onClick={() => setCreate()}
                     size="sm">
                     Crate Store
                 </AnimationButton>

@@ -6,14 +6,17 @@ import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/Button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
-import { useCategoriesListStore } from '../store/categories-list.store'
-import { useCategoriesController } from '../hooks/useCategoriesController'
+import { useCategoriesListStore } from '../../store/categories-list.store'
+import { useCategoriesController } from '../../hooks/useCategoriesController'
 import CategoriesTableSkeleton from './CategoriesTableSkeleton'
-import type { CategoriesListType } from '../types/category.types'
+import type { CategoriesListType } from '../../types/category.types'
+import { useCategoryFormStore } from '../../store/category-form.store'
 
 const CategoriesTable = () => {
-    const { categories } = useCategoriesListStore() as { categories: CategoriesListType[] }
-    const { loadCategories, loading, error } = useCategoriesController()
+    const { categories } = useCategoriesListStore() as { categories: CategoriesListType[] };
+    const { loadCategories, loading, error } = useCategoriesController();
+
+    const { setUpdate } = useCategoryFormStore();
 
     useEffect(() => {
         loadCategories()
@@ -69,7 +72,13 @@ const CategoriesTable = () => {
                                         : "-"}
                                 </TableCell>
                                 <TableCell className="flex items-center gap-1">
-                                    <Button variant="ghost" size="icon" className="rounded-full" aria-label={`category-${cat._id}-edit`}>
+                                    <Button
+                                        variant="ghost"
+                                        size="icon"
+                                        className="rounded-full"
+                                        aria-label={`category-${cat._id}-edit`}
+                                        onClick={() => setUpdate(cat._id)}
+                                    >
                                         <PencilIcon size={18} strokeWidth={1.5} />
                                     </Button>
                                     <Button variant="ghost" size="icon" className="rounded-full" aria-label={`category-${cat._id}-remove`}>

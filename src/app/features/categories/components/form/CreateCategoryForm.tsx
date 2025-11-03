@@ -14,8 +14,8 @@ import AnimationButton from "@/components/ui/button-tap-animation"
 // import { Textarea } from "@/components/ui/textarea"
 import { Switch } from "@/components/ui/switch"
 import { CodeIcon } from "lucide-react"
-import { useCreateCategory } from "../hooks/useCreateCategory"
-import { CreateCategoryBody } from "../types/category.types"
+import { useCreateCategory } from "../../hooks/useCreateCategory"
+import { CreateCategoryBody } from "../../types/category.types"
 // import { useCreateCategory } from "../hooks/useCreateCategory"
 
 // interface CategoryFormData {

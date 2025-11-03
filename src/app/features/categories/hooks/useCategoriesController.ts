@@ -33,8 +33,8 @@ export function useCategoriesController() {
         }
     };
 
-    const refreshSCategories = () => loadCategories(undefined, true);
+    const refreshCategories = () => loadCategories(undefined, true);
 
 
-    return { loadCategories, refreshSCategories, loading, error }
+    return { loadCategories, refreshCategories, loading, error }
 }

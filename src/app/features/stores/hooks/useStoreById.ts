@@ -11,7 +11,6 @@ export function useStoreById(id: string | null) {
     const [error, setError] = useState("");
 
     useEffect(() => {
-        // إذا ما في id، لا تسوي شيء
         if (!id) return;
 
         let cancelled = false;

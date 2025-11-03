@@ -12,7 +12,10 @@ interface BaseStore {
     active: boolean;
     order: number;
     coupons: string[];
-    category: string[];
+    category: {
+        _id: string;
+        name: MultiLangField;
+    }[];
     createdAt: Date;
     updatedAt: Date;
 }
@@ -37,17 +40,6 @@ export interface StoreFormData {
     icon: File | null;
     banner: File | null;
     link: string;
-    active: boolean;
-}
-
-// نوع البيانات المرسلة للـ API (Create/Update)
-export interface CreateStoreDTO {
-    name: MultiLangField;
-    description?: MultiLangField;
-    category: string[];
-    icon?: File;
-    banner?: File;
-    link?: string;
     active: boolean;
 }
 

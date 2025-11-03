@@ -6,6 +6,8 @@ import { StoreFormData } from "../types/store.types";
 import { AxiosError } from "axios";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
+import { usePathname } from "next/navigation";  // ✅ إضافة
+import { useStoresListStore } from "../store/stores-list.store";
 
 // دالة مساعدة لتحويل StoreType إلى StoresListType
 // function convertToListType(store: StoreType, locale: 'ar' | 'en' = 'en'): StoresListType {
@@ -20,6 +22,9 @@ export function useCreateStore() {
     // const { stores, setStores } = useStoresListStore();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
+    const addStore = useStoresListStore(state => state.addStore);  // ✅ إضافة
+    const pathname = usePathname();  // ✅ إضافة
+    const locale = pathname.startsWith("/ar") ? "ar" : "en";  // ✅ إضافة
 
     const createStore = async (body: StoreFormData) => {
         try {
@@ -36,10 +41,14 @@ export function useCreateStore() {
 
             if (res.success) {
                 console.log(res.data);
-                // تحويل المتجر الجديد إلى list type قبل إضافته
-                // const listStore = convertToListType(res.data);
-                // setStores([...stores, listStore]);
-                // return res.data;
+                toast.success("Store created successfully");
+
+                // ✅ إضافة المتجر الجديد للقائمة
+                addStore({
+                    ...res.data,
+                    name: res.data.name[locale],
+                    description: res.data.description?.[locale],
+                });
             }
         } catch (err) {
             if (err instanceof AxiosError) {

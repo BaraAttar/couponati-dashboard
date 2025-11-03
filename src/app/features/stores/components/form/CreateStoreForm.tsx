@@ -14,8 +14,8 @@ import AnimationButton from "@/components/ui/button-tap-animation"
 import CategoriesCombobox from "./CategoriesCombobox"
 import { CodeIcon } from "lucide-react"
 import { Switch } from "@/components/ui/switch"
-import { StoreFormData } from "../types/store.types"
-import { useCreateStore } from "../hooks/useCreateStore"
+import { StoreFormData } from "../../types/store.types"
+import { useCreateStore } from "../../hooks/useCreateStore"
 
 export default function CreateStoreForm() {
     const id = useId()
@@ -43,7 +43,7 @@ export default function CreateStoreForm() {
     }
 
     return (
-        <Card className="w-full max-w-sm">
+        <Card className="max-w-sm flex-1 min-w-[300px]">
             <form onSubmit={handleSubmit}>
                 <CardHeader>
                     <CardTitle>Create a new store</CardTitle>

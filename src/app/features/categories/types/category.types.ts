@@ -29,6 +29,7 @@ export type CreateCategoryBody = {
 };
 
 export type UpdateCategoryBody = {
+    id: string;
     name?: {
         ar?: string;
         en?: string;

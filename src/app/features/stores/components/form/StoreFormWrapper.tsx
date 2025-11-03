@@ -1,6 +1,6 @@
 "use client";
 
-import { useStoreFormStore } from "../store/store-form.store";
+import { useStoreFormStore } from "../../store/store-form.store";
 import CreateStoreForm from "./CreateStoreForm";
 import UpdateStoreForm from "./UpdateStoreForm";
 import { EmptyPlaceholder } from "./EmptyPlaceholder";

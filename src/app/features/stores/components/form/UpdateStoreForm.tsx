@@ -15,15 +15,18 @@ import CategoriesCombobox from "./CategoriesCombobox";
 import { CodeIcon } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { useState, useId } from "react";
-import { useUpdateStore } from "../hooks/useUpdateStore";
-import { StoreType, UpdateStoreBody } from "../types/store.types";
-import { useStoreById } from "../hooks/useStoreDetails";
+import { useUpdateStore } from "../../hooks/useUpdateStore";
+import { StoreType, UpdateStoreBody } from "../../types/store.types";
+import { useStoreById } from "../../hooks/useStoreById";
+import LoadingCard from "./LoadingCard";
 
 export default function UpdateStoreForm({ storeId }: { storeId: string }) {
     // يجلب البيانات تلقائيا عن الاستدعاء
     const { store, loading } = useStoreById(storeId);
 
-    if (loading || !store) return <div>Loading...</div>;
+    // if (loading || !store) return <div>Loading...</div>;
+    if (loading || !store) return <LoadingCard />;
+
 
     return <AfterStoreDetailsLoaded store={store} />
 }
@@ -36,7 +39,7 @@ function AfterStoreDetailsLoaded({ store }: { store: StoreType }) {
         id: store._id,
         name: store.name,
         description: store.description || { en: "", ar: "" },
-        category: store.category,
+        category: store.category.map((c) => c._id),
         icon: store.icon || "",
         banner: store.banner || "",
         link: store.link || "",
@@ -48,7 +51,7 @@ function AfterStoreDetailsLoaded({ store }: { store: StoreType }) {
         updateStoreAction(formData);
     };
 
-    return (<Card className="w-full max-w-sm">
+    return (<Card className="w-full max-w-sm min-w-[300px]">
         <form onSubmit={handleSubmit}>
             <CardHeader>
                 <CardTitle>Update Store</CardTitle>

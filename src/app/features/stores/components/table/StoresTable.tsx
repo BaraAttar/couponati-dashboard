@@ -4,11 +4,11 @@ import { PencilIcon, Trash2Icon } from 'lucide-react'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/Button'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { useStoresListStore } from '../store/stores-list.store'
-import { useStoresController } from '../hooks/useStoresController'
+import { useStoresListStore } from '../../store/stores-list.store'
+import { useStoresController } from '../../hooks/useStoresController'
 import { useEffect } from 'react'
 import StoresTableSkeleton from './StoresTableSkeleton'
-import { useStoreFormStore } from '../store/store-form.store'
+import { useStoreFormStore } from '../../store/store-form.store'
 
 const StoresTable = () => {
     const { stores } = useStoresListStore();
@@ -30,7 +30,7 @@ const StoresTable = () => {
     }
 
     return (
-        <div className='w-full overflow-x-auto'>
+        <div className='overflow-x-auto flex-1'>
             <div className=' [&>div]:bg-card min-w-[600px] [&>div]:rounded-sm [&>div]:border'>
                 <Table>
                     <TableHeader>
@@ -52,7 +52,8 @@ const StoresTable = () => {
                                         </Avatar>
                                         <div>
                                             <div className='font-medium'>{item.name}</div>
-                                            <span className="text-muted-foreground mt-0.5 text-xs truncate block max-w-[400px]">
+                                            <span className="text-muted-foreground mt-0.5 text-xs truncate block min-w-[50px] max-w-[400px]">
+                                                {/* <span className="text-muted-foreground mt-0.5 text-xs truncate block"> */}
                                                 {item.description}
                                             </span>
                                             {/* <span className='text-muted-foreground mt-0.5 text-xs'>{item.description}</span> */}
