@@ -37,7 +37,7 @@ const StoresTable = () => {
                         <TableRow className='hover:bg-transparent'>
                             <TableHead>Product</TableHead>
                             <TableHead>active</TableHead>
-                            <TableHead>coupones</TableHead>
+                            <TableHead>coupons</TableHead>
                             <TableHead>Actions</TableHead>
                         </TableRow>
                     </TableHeader>

@@ -18,13 +18,13 @@ export function EmptyPlaceholder() {
                 <EmptyMedia variant="icon">
                     <Plus />
                 </EmptyMedia>
-                <EmptyTitle>Crate a new category</EmptyTitle>
+                <EmptyTitle>Create a new category</EmptyTitle>
             </EmptyHeader>
             <EmptyContent>
                 <AnimationButton
                     onClick={() => setCreate()}
                     size="sm">
-                    Crate category
+                    Create category
                 </AnimationButton>
             </EmptyContent>
         </Empty>

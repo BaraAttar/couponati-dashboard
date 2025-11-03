@@ -11,7 +11,7 @@ const StoresTableSkeleton = () => {
                         <TableRow>
                             <TableHead className="w-100">Product</TableHead>
                             <TableHead className="w-0">active</TableHead>
-                            <TableHead className="w-0">coupones</TableHead>
+                            <TableHead className="w-0">coupons</TableHead>
                             <TableHead className="w-0">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
