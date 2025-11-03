@@ -8,10 +8,20 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const [open, setOpen] = useState(true);
 
     return (
-        <div className="flex">
-            <SimpleSidebar open={open} />
-            <main className="flex-1 pt-2 bg-gray-100 min-h-screen">
-                <Button onClick={() => setOpen(!open)} variant="ghost" > <PanelLeft /> </Button>
+        <div className="flex h-screen overflow-hidden">
+            {/* Sidebar */}
+            <div className="flex h-screen">
+                <SimpleSidebar open={open} />
+            </div>
+
+            {/* Main Content */}
+            <main className="flex-1 overflow-y-auto bg-gray-100">
+                <div className="p-2">
+                    <Button onClick={() => setOpen(!open)} variant="ghost">
+                        <PanelLeft />
+                    </Button>
+                </div>
+
                 {children}
             </main>
         </div>

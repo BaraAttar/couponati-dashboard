@@ -1,0 +1,48 @@
+export interface BaceCategory {
+    _id: string;
+    active: boolean;
+    order: number;
+    icon: string;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+export interface CategoriesListType extends BaceCategory {
+    name: string;
+}
+
+export interface CategoryType extends BaceCategory {
+    name: {
+        ar: string;
+        en: string;
+    };
+}
+
+export type CreateCategoryBody = {
+    name: {
+        ar: string;
+        en: string;
+    };
+    icon?: string | null;
+    active?: boolean;
+    order?: number;
+};
+
+export type UpdateCategoryBody = {
+    name?: {
+        ar?: string;
+        en?: string;
+    };
+    icon?: string | null;
+    active?: boolean;
+    order?: number;
+};
+
+export interface ApiResponse<T> {
+    success: boolean;
+    data: T;
+    message?: string;
+}
+
+export type CategoriesListResponse = ApiResponse<CategoriesListType[]>;
+export type CategoriesDetailsResponse = ApiResponse<CategoryType>;

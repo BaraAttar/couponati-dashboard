@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation"
 
 const links = [
     { label: "Dashboard", href: "/dashboard" },
-    { label: "Coupons", href: "/coupons" },
+    { label: "Categories", href: "/categories" },
     { label: "Stores", href: "/stores" },
     { label: "Settings", href: "/settings" },
 ]
@@ -52,7 +52,7 @@ export default function SimpleSidebar({ open = true }) {
             {/* Footer */}
             <div>
                 <AnimationButton
-                    variant="destructive"
+                    variant="default"
                     className="w-full p-2"
                     onClick={() => { signout() }}
                 >

@@ -1,28 +1,34 @@
 'use client'
 
-import { useEffect, useId, useState } from 'react'
+import { useId, useState } from 'react'
+import { useDebouncedCallback } from 'use-debounce';
 
 import { LoaderCircleIcon, SearchIcon } from 'lucide-react'
 
 import { Input } from '@/components/ui/input'
-import { useSearchStores } from '../hooks/useSearchStores'
+import { useStoresController } from '../hooks/useStoresController';
+
 
 export default function SearchBar() {
     const [value, setValue] = useState('')
     const [isLoading, setIsLoading] = useState(false)
-    const { searchStores } = useSearchStores();
+    const { loadStores, refreshStores } = useStoresController();
 
     const id = useId()
 
+    const debounced = useDebouncedCallback(
+        (val: string) => {
+            if (!val.trim()) {
+                refreshStores()
+                setIsLoading(false)
+                return
+            }
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setIsLoading(false)
-            searchStores(value)
-        }, 500)
-
-        return () => clearTimeout(timer)
-    }, [value])
+            loadStores(val);
+            setIsLoading(false);
+        },
+        500
+    );
 
 
     return (
@@ -39,8 +45,10 @@ export default function SearchBar() {
                     placeholder='Search...'
                     value={value}
                     onChange={e => {
-                        setValue(e.target.value)
+                        const v = e.target.value
+                        setValue(v)
                         setIsLoading(true)
+                        debounced(v)
                     }}
                     className='peer bg-card px-9 [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none [&::-webkit-search-results-button]:appearance-none [&::-webkit-search-results-decoration]:appearance-none'
                 />

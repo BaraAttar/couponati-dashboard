@@ -1,5 +1,5 @@
 import SearchBar from "@/app/features/stores/components/SearchBar";
-import { StoreForm } from "@/app/features/stores/components/StoreForm";
+import { StoreFormWrapper } from "@/app/features/stores/components/StoreFormWrapper";
 import StoresTable from "@/app/features/stores/components/StoresTable";
 
 export default function page() {
@@ -9,7 +9,7 @@ export default function page() {
                 <SearchBar />
                 <StoresTable />
             </div>
-            <StoreForm />
+            <StoreFormWrapper />
         </div>
     )
 }
