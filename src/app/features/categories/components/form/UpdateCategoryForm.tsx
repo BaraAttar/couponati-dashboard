@@ -16,13 +16,12 @@ import { CodeIcon } from "lucide-react"
 import { CategoryType, UpdateCategoryBody } from "../../types/category.types"
 import { useCategoryById } from "../../hooks/useCategoryById"
 import { useUpdateCategory } from "../../hooks/useUpdateCategory"
-// import LoadingCard from "./LoadingCard"
+import LoadingCard from "@/components/LoadingCard";
 
 export default function UpdateCategoryForm({ categoryId }: { categoryId: string }) {
     const { category, loading } = useCategoryById(categoryId);
 
-    // if (loading || !category) return <LoadingCard />;
-    if (loading || !category) return (<div>Loading...</div>);
+    if (loading || !category) return <LoadingCard />;
 
     return <AfterCategoryLoaded category={category} />;
 }

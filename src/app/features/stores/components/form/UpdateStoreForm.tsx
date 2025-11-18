@@ -18,13 +18,12 @@ import { useState, useId } from "react";
 import { useUpdateStore } from "../../hooks/useUpdateStore";
 import { StoreType, UpdateStoreBody } from "../../types/store.types";
 import { useStoreById } from "../../hooks/useStoreById";
-import LoadingCard from "./LoadingCard";
+import LoadingCard from "../../../../../components/LoadingCard";
 
 export default function UpdateStoreForm({ storeId }: { storeId: string }) {
     // يجلب البيانات تلقائيا عن الاستدعاء
     const { store, loading } = useStoreById(storeId);
 
-    // if (loading || !store) return <div>Loading...</div>;
     if (loading || !store) return <LoadingCard />;
 
 

@@ -8,10 +8,10 @@ import { LogOut } from "lucide-react"
 import { usePathname } from "next/navigation"
 
 const links = [
-    { label: "Dashboard", href: "/dashboard" },
-    { label: "Categories", href: "/categories" },
-    { label: "Stores", href: "/stores" },
-    { label: "Settings", href: "/settings" },
+    { label: "Overview", href: "/dashboard/overview" },
+    { label: "Categories", href: "/dashboard/categories" },
+    { label: "Stores", href: "/dashboard/stores" },
+    { label: "Coupons", href: "/dashboard/coupons" },
 ]
 
 export default function SimpleSidebar({ open = true }) {
