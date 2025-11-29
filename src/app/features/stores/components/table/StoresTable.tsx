@@ -1,5 +1,5 @@
 "use client"
-import { PencilIcon, Trash2Icon, Loader } from 'lucide-react'
+import { Trash2Icon, Loader } from 'lucide-react'
 
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/Button'
@@ -8,7 +8,6 @@ import { useStoresListStore } from '../../store/stores-list.store'
 import { useStoresController } from '../../hooks/useStoresController'
 import { useEffect } from 'react'
 import StoresTableSkeleton from './StoresTableSkeleton'
-import { useStoreFormStore } from '../../store/store-form.store'
 import PaginationWithPrimaryButton from './pagination'
 import { useDeleteStore } from '../../hooks/useDeleteStore'
 import { useRouter } from "next/navigation";

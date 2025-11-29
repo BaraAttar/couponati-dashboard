@@ -1,6 +1,7 @@
 # TODO List – Project Dashboard
 
 ## 🔹 UI/UX Improvements
+- [ ] Add Create and Update Category Forms Dialog
 - [ ] Create coupon form
 - [ ] Update coupon form
 - [ ] Coupon page table
