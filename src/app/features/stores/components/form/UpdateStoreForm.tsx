@@ -1,7 +1,6 @@
 "use client";
 
 import {
-    Card,
     CardDescription,
     CardFooter,
     CardHeader,
@@ -18,19 +17,19 @@ import { useState, useId } from "react";
 import { useUpdateStore } from "../../hooks/useUpdateStore";
 import { StoreType, UpdateStoreBody } from "../../types/store.types";
 import { useStoreById } from "../../hooks/useStoreById";
-import LoadingCard from "../../../../../components/LoadingCard";
+import UpdateStoreSkeleton from "./UpdateStoreSkeleton";
 
-export default function UpdateStoreForm({ storeId }: { storeId: string }) {
+export default function UpdateStoreForm({ storeId, onSuccess }: { storeId: string, onSuccess?: () => void }) {
     // يجلب البيانات تلقائيا عن الاستدعاء
     const { store, loading } = useStoreById(storeId);
 
-    if (loading || !store) return <LoadingCard />;
+    if (loading || !store) return <UpdateStoreSkeleton />;
 
 
-    return <AfterStoreDetailsLoaded store={store} />
+    return <AfterStoreDetailsLoaded store={store} onSuccess={onSuccess} />
 }
 
-function AfterStoreDetailsLoaded({ store }: { store: StoreType }) {
+function AfterStoreDetailsLoaded({ store, onSuccess }: { store: StoreType, onSuccess?: () => void; }) {
     const id = useId();
     const { updateStoreAction, loading: updating } = useUpdateStore();
 
@@ -39,18 +38,19 @@ function AfterStoreDetailsLoaded({ store }: { store: StoreType }) {
         name: store.name,
         description: store.description || { en: "", ar: "" },
         category: store.category.map((c) => c._id),
-        icon: store.icon || "",
-        banner: store.banner || "",
-        link: store.link || "",
+        icon: store.icon || null,
+        banner: store.banner || null,
+        link: store.link || null,
         active: store.active,
     });
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        updateStoreAction(formData);
+        updateStoreAction(formData, onSuccess);
     };
 
-    return (<Card className="w-full max-w-sm min-w-[300px]">
+    return (
+        // <Card className="w-full max-w-sm min-w-[300px]">
         <form onSubmit={handleSubmit}>
             <CardHeader>
                 <CardTitle>Update Store</CardTitle>
@@ -184,5 +184,6 @@ function AfterStoreDetailsLoaded({ store }: { store: StoreType }) {
                 </AnimationButton>
             </CardFooter>
         </form>
-    </Card>)
+        // </Card>
+    )
 }

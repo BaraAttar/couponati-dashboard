@@ -24,7 +24,7 @@ export default function SearchBar() {
                 return
             }
 
-            loadStores(val);
+            loadStores({ name: val });
             setIsLoading(false);
         },
         500
@@ -32,7 +32,7 @@ export default function SearchBar() {
 
 
     return (
-        <div className=' w-full max-w-xs space-y-2 m-5'>
+        <div className=' w-full max-w-xs space-y-2'>
             {/* <Label htmlFor={id}>Search input with loader</Label> */}
             <div className='relative'>
                 <div className='text-muted-foreground pointer-events-none absolute inset-y-0 left-0 flex items-center justify-center pl-3 peer-disabled:opacity-50'>

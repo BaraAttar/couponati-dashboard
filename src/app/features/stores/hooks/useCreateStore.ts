@@ -1,45 +1,34 @@
 import { useState } from "react";
-// import { useStoresListStore } from "../store/useStoresListStore";
-import { postStore } from "../services/storesService";
-// import { StoreFormData, StoresListType, StoreType } from "../types/store.types";
+import { createStore } from "../services/storesService";
 import { StoreFormData } from "../types/store.types";
-import { AxiosError } from "axios";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
-import { usePathname } from "next/navigation";  // ✅ إضافة
+import { usePathname } from "next/navigation";
 import { useStoresListStore } from "../store/stores-list.store";
-
-// دالة مساعدة لتحويل StoreType إلى StoresListType
-// function convertToListType(store: StoreType, locale: 'ar' | 'en' = 'en'): StoresListType {
-//     return {
-//         ...store,
-//         name: store.name[locale],
-//         description: store.description?.[locale]
-//     };
-// }
+import { getErrorMessage } from "../../shared/error/errorHandler";
 
 export function useCreateStore() {
-    // const { stores, setStores } = useStoresListStore();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-    const addStore = useStoresListStore(state => state.addStore);  // ✅ إضافة
-    const pathname = usePathname();  // ✅ إضافة
-    const locale = pathname.startsWith("/ar") ? "ar" : "en";  // ✅ إضافة
+    const addStore = useStoresListStore(state => state.addStore);
+    const pathname = usePathname();
+    const locale = pathname.startsWith("/ar") ? "ar" : "en";
 
-    const createStore = async (body: StoreFormData) => {
+    const handleCreateStore = async (body: StoreFormData, onSuccess?: () => void) => {
         try {
             setLoading(true);
             setError("");
             console.log("createStore:", body);
-            const cookie = Cookies.get("token");
-            if (cookie === undefined) {
+            const token = Cookies.get("token");
+            if (token === undefined) {
                 console.log("no token");
                 return;
             }
 
-            const res = await postStore(body, cookie);
+            const res = await createStore(token, body);
 
             if (res.success) {
+                onSuccess?.();
                 console.log(res.data);
                 toast.success("Store created successfully");
 
@@ -50,16 +39,10 @@ export function useCreateStore() {
                     description: res.data.description?.[locale],
                 });
             }
-        } catch (err) {
-            if (err instanceof AxiosError) {
-                const msg = err.response?.data?.message ?? "Server error";
-                console.log(msg);
-                setError(msg);
-                toast.error(msg)
-            } else {
-                setError("Unexpected error");
-            }
-            throw err;
+        } catch (error) {
+            const msg = getErrorMessage(error);
+            setError(msg);
+            toast.error(msg);
         } finally {
             setLoading(false);
         }
@@ -68,6 +51,6 @@ export function useCreateStore() {
     return {
         loading,
         error,
-        createStore,
+        handleCreateStore,
     };
 }

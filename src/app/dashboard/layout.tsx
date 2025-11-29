@@ -21,7 +21,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                         <PanelLeft />
                     </Button>
                 </div>
-
                 {children}
             </main>
         </div>

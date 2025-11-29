@@ -27,6 +27,7 @@ export function useStoreById(id: string | null) {
                     setStore(res.data);
                 }
             } catch (err) {
+                console.log(err);
                 if (cancelled) return;
 
                 if (err instanceof AxiosError) {

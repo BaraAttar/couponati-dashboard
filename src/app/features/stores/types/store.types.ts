@@ -39,7 +39,7 @@ export interface StoreFormData {
     category: string[]; // سيتم تحويلها لـ categoryIds
     icon: File | null;
     banner: File | null;
-    link: string;
+    link: string | null;
     active: boolean;
 }
 
@@ -56,7 +56,7 @@ export type UpdateStoreBody = {
     category?: string[];
     icon?: string | null;
     banner?: string | null;
-    link?: string;
+    link?: string | null;
     active?: boolean;
 };
 
@@ -66,6 +66,11 @@ export interface ApiResponse<T> {
     success: boolean;
     data: T;
     message?: string;
+    pagination?: {
+        page: number;
+        remainingPages: number;
+        totalCount: number;
+    }
 }
 
 // أنواع الردود الخاصة بكل استخدام
