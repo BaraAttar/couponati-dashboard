@@ -16,20 +16,7 @@ import {
 } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useCategoriesController } from '../../../categories/hooks/useCategoriesController'
-import { useCategoriesListStore } from '../../../categories/store/categories-list.store'
-
-// const frameworks = [
-//     { _id: 'react', name: 'React' },
-//     { _id: 'nextjs', name: 'Nextjs' },
-//     { _id: 'angular', name: 'Angular' },
-//     { _id: 'vue', name: 'VueJS' },
-//     { _id: 'django', name: 'Django' },
-//     { _id: 'astro', name: 'Astro' },
-//     { _id: 'remix', name: 'Remix' },
-//     { _id: 'svelte', name: 'Svelte' },
-//     { _id: 'solidjs', name: 'SolidJS' },
-//     { _id: 'qwik', name: 'Qwik' }
-// ]
+import { useCategoriesStore } from '../../../categories/store/categories-list.store'
 
 interface CategoriesComboboxProps {
     value?: string[]
@@ -43,7 +30,7 @@ export default function CategoriesCombobox({ value = [], onChange }: CategoriesC
     const [selectedValues, setSelectedValues] = useState<string[]>(value)
 
     const { loadCategories } = useCategoriesController();
-    const { categories } = useCategoriesListStore();
+    const { categories } = useCategoriesStore();
 
     useEffect(() => {
         if (!open) return;

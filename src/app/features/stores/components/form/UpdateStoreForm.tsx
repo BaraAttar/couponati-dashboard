@@ -13,15 +13,31 @@ import AnimationButton from "@/components/ui/button-tap-animation";
 import CategoriesCombobox from "./CategoriesCombobox";
 import { CodeIcon } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { useState, useId } from "react";
+import { useState, useId, useEffect } from "react";
 import { useUpdateStore } from "../../hooks/useUpdateStore";
 import { StoreType, UpdateStoreBody } from "../../types/store.types";
-import { useStoreById } from "../../hooks/useStoreById";
+import { useStoreDetailsController } from "../../hooks/useStoreById";
 import UpdateStoreSkeleton from "./UpdateStoreSkeleton";
 
 export default function UpdateStoreForm({ storeId, onSuccess }: { storeId: string, onSuccess?: () => void }) {
     // يجلب البيانات تلقائيا عن الاستدعاء
-    const { store, loading } = useStoreById(storeId);
+
+    const { store, loading, error, loadStore } = useStoreDetailsController();
+
+    // 2. التحكم في متى يتم الجلب
+    useEffect(() => {
+        loadStore(storeId);
+    }, [storeId, loadStore]);
+
+    // 3. زر إعادة المحاولة (ميزة إضافية أصبحت سهلة الآن)
+    if (error) {
+        return (
+            <div className="text-center">
+                <p className="text-red-500 mb-2">{error}</p>
+                <button onClick={() => loadStore(storeId)}>Retry</button>
+            </div>
+        );
+    }
 
     if (loading || !store) return <UpdateStoreSkeleton />;
 

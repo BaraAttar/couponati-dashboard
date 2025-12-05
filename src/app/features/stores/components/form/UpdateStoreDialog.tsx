@@ -1,10 +1,7 @@
 "use client"
 import {
     Dialog,
-    DialogClose,
     DialogContent,
-    DialogDescription,
-    DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger
@@ -15,7 +12,12 @@ import { Button } from '@/components/ui/Button'
 import { PencilIcon } from 'lucide-react'
 import { useState } from 'react'
 
-const UpdateStoreDialog = ({ storeId }: { storeId: string }) => {
+const UpdateStoreDialog = ({ storeId, onSuccess }: { storeId: string, onSuccess?: () => void }) => {
+    const handleSuccess = () => {
+        setOpen(false);
+        onSuccess?.();
+    }
+
     const [open, setOpen] = useState(false);
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -23,7 +25,6 @@ const UpdateStoreDialog = ({ storeId }: { storeId: string }) => {
                 <Button
                     variant='ghost'
                     size='icon'
-                    className='rounded-full'
                 >
                     <PencilIcon size={18} strokeWidth={1.5} />
                 </Button>
@@ -34,7 +35,7 @@ const UpdateStoreDialog = ({ storeId }: { storeId: string }) => {
                     <ScrollArea className='flex max-h-full flex-col overflow-hidden'>
                         <UpdateStoreForm
                             storeId={storeId!}
-                            onSuccess={() => setOpen(false)}
+                            onSuccess={handleSuccess}
                         />
                     </ScrollArea>
                 </DialogHeader>

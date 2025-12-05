@@ -3,20 +3,20 @@
 import { useState } from "react";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
-import { AxiosError } from "axios";
 import { updateCategory } from "../services/categoriesService";
 import { UpdateCategoryBody } from "../types/category.types";
-import { useCategoriesListStore } from "../store/categories-list.store";
+import { useCategoriesStore } from "../store/categories-list.store";
 import { usePathname } from "next/navigation";
+import { getErrorMessage } from "../../shared/error/errorHandler";
 
 export function useUpdateCategory() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-    const updateCategoryInList = useCategoriesListStore(state => state.updateCategory);  // ✅ إضافة
+    const { updateCategory: updateCategoryInList } = useCategoriesStore();
     const pathname = usePathname();
     const locale = pathname.startsWith("/ar") ? "ar" : "en";
 
-    const updateCategoryAction = async (body: UpdateCategoryBody) => {
+    const updateCategoryAction = async (body: UpdateCategoryBody, onSuccess?: () => void) => {
         try {
             setLoading(true);
             setError("");
@@ -28,12 +28,11 @@ export function useUpdateCategory() {
                 return;
             }
 
-            const res = await updateCategory(body, token);
+            const res = await updateCategory(token, body);
 
             if (res.success) {
+                onSuccess?.();
                 toast.success("Category updated successfully");
-                console.log(res.data);
-                // ✅ تحديث الفئة في القائمة
                 updateCategoryInList(body.id, {
                     name: body.name?.[locale],
                     active: body.active,
@@ -41,15 +40,10 @@ export function useUpdateCategory() {
                     icon: body.icon || undefined,
                 });
             }
-        } catch (err) {
-            if (err instanceof AxiosError) {
-                const msg = err.response?.data?.message ?? "Server error";
-                setError(msg);
-                toast.error(msg);
-            } else {
-                setError("Unexpected error");
-                toast.error("Unexpected error");
-            }
+        } catch (error) {
+            const msg = getErrorMessage(error);
+            setError(msg);
+            toast.error(msg);
         } finally {
             setLoading(false);
         }

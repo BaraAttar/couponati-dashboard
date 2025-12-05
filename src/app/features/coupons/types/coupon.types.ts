@@ -29,12 +29,11 @@ export interface CouponDetailsType {
 export interface CreateCouponBody {
     code: string;
     discount: number;
-    usedCount?: number;
-    description?: {
+    description: {
         ar: string
         en: string
     };
-    expiryDate?: Date;
+    expiryDate?: Date | string;
     active: boolean;
     store: string;
 }
@@ -47,7 +46,7 @@ export interface UpdateCouponBody {
         ar?: string
         en?: string
     };
-    expiryDate?: Date;
+    expiryDate?: Date | string;
     active?: boolean;
     store?: string;
 }

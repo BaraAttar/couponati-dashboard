@@ -1,89 +1,125 @@
 "use client"
-import { PencilIcon, Trash2Icon } from 'lucide-react'
+import { CalendarIcon, Hash } from 'lucide-react'
 import { useEffect } from 'react'
 
-import { Avatar, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/Button'
+import { Avatar } from '@/components/ui/avatar'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 
-import { useCategoriesListStore } from '../../store/categories-list.store'
 import { useCategoriesController } from '../../hooks/useCategoriesController'
 import CategoriesTableSkeleton from './CategoriesTableSkeleton'
 import type { CategoriesListType } from '../../types/category.types'
-import { useCategoryFormStore } from '../../store/category-form.store'
+import UpdateCategoryDialog from '../form/UpdateCategoryDialog'
+import { ConfirmDialog } from '@/components/confirm-dialog'
+import { useDeleteCategory } from '../../hooks/useDeleteCategory'
+import { useCategoriesStore } from '../../store/categories-list.store'
 
 const CategoriesTable = () => {
-    const { categories } = useCategoriesListStore() as { categories: CategoriesListType[] };
+    const { categories } = useCategoriesStore()
     const { loadCategories, loading, error } = useCategoriesController();
+    const { deleteCategoryAction, deletingCategoryId } = useDeleteCategory();
 
-    const { setUpdate } = useCategoryFormStore();
 
     useEffect(() => {
         loadCategories()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [])
+    }, [loadCategories])
 
     if (loading) return <CategoriesTableSkeleton />
     if (error) return <div className="text-red-500">{error}</div>
 
     return (
-        <div className="w-full overflow-x-auto">
-            <div className=" [&>div]:bg-card min-w-[600px] [&>div]:rounded-sm [&>div]:border">
+        <div className='overflow-x-auto flex-1 bg-card rounded-xl'>
+            <div className=' [&>div]:border-b'>
                 <Table>
                     <TableHeader>
-                        <TableRow className="hover:bg-transparent">
-                            <TableHead></TableHead>
+                        <TableRow className='hover:bg-transparent bg-gray-50/50 border-b border-gray-100'>
+                            <TableHead className='w-[80px] text-center'>#</TableHead>
                             <TableHead>Category</TableHead>
-                            <TableHead>Active</TableHead>
-                            <TableHead>Created</TableHead>
-                            <TableHead>Actions</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead>Created At</TableHead>
+                            <TableHead className="text-center">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
                         {categories.map((cat: CategoriesListType) => (
-                            <TableRow key={cat._id} className="has-data-[state=checked]:bg-muted/50">
+                            <TableRow
+                                key={cat._id}
+                                className="has-data-[state=checked]:bg-muted/50 h-16 hover:bg-muted/30 transition-colors group"
+                            >
                                 {/* Order */}
-                                <TableCell className='flex justify-center align-middle'>{cat.order ?? "-"}</TableCell>
+                                <TableCell className='text-center font-medium text-muted-foreground'>
+                                    {cat.order ?? "-"}
+                                </TableCell>
+
                                 {/* Name */}
                                 <TableCell>
-                                    <div className="flex items-center gap-3">
-                                        <Avatar className="rounded-sm">
-                                            <div className="h-10 w-10 rounded-sm bg-muted animate-pulse" />
-                                            {/* <AvatarImage src={cat.icon ?? ""} alt={cat.name ?? ""} /> */}
+                                    <div className='flex items-center gap-4'>
+                                        <Avatar className="h-10 w-10 rounded-lg border bg-gray-50">
+                                            <div className="h-full w-full flex items-center justify-center bg-gray-100 text-gray-400">
+                                                <Hash size={16} />
+                                            </div>
                                         </Avatar>
-                                        <div>
-                                            <div className="font-medium">{cat.name}</div>
-                                            <span className="text-muted-foreground mt-0.5 text-xs">
-                                                ID: {cat._id}
-                                            </span>
+
+                                        <div className="flex flex-col gap-0.5">
+                                            <div className="font-semibold text-sm text-foreground flex items-center gap-2">
+                                                {cat.name}
+                                            </div>
+                                            <span className="text-xs text-muted-foreground">Product Count: 0</span>
                                         </div>
                                     </div>
                                 </TableCell>
-                                {/* Active */}
-                                <TableCell>{cat.active ? "Yes" : "No"}</TableCell>
-                                {/* Date */}
+
+                                {/* Status */}
                                 <TableCell>
-                                    {cat.createdAt
-                                        ? new Date(cat.createdAt).toLocaleDateString("en-US", {
-                                            day: "2-digit",
-                                            month: "short",
-                                            year: "numeric",
-                                        })
-                                        : "-"}
+                                    <div className="flex items-center">
+                                        <span
+                                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border shadow-sm ${cat.active
+                                                ? "bg-zinc-900 text-white border-zinc-800"
+                                                : "bg-white text-zinc-500 border-zinc-200"
+                                                }`}
+                                        >
+                                            <span className={`h-1.5 w-1.5 rounded-full ${cat.active ? "bg-green-400" : "bg-zinc-300"}`} />
+                                            {cat.active ? "Active" : "Inactive"}
+                                        </span>
+                                    </div>
                                 </TableCell>
-                                <TableCell className="flex items-center gap-1">
-                                    <Button
-                                        variant="ghost"
-                                        size="icon"
-                                        className="rounded-full"
-                                        aria-label={`category-${cat._id}-edit`}
-                                        onClick={() => setUpdate(cat._id)}
-                                    >
-                                        <PencilIcon size={18} strokeWidth={1.5} />
-                                    </Button>
-                                    <Button variant="ghost" size="icon" className="rounded-full" aria-label={`category-${cat._id}-remove`}>
-                                        <Trash2Icon size={18} strokeWidth={1.5} />
-                                    </Button>
+
+                                {/* Created At */}
+                                <TableCell>
+                                    <div className="flex flex-col justify-center h-full">
+                                        <div className="flex items-center gap-2 text-sm font-medium text-gray-700">
+                                            <CalendarIcon size={14} className="text-muted-foreground/70" />
+                                            {cat.createdAt
+                                                ? new Date(cat.createdAt).toLocaleDateString("en-GB", {
+                                                    day: "numeric",
+                                                    month: "short",
+                                                    year: "numeric",
+                                                })
+                                                : "-"}
+                                        </div>
+                                    </div>
+                                </TableCell>
+
+                                {/* Actions */}
+                                <TableCell>
+                                    <div className="flex items-center justify-center gap-2">
+                                        {/* Using the new UpdateCategoryDialog here */}
+                                        <UpdateCategoryDialog categoryId={cat._id} />
+                                        <ConfirmDialog
+                                            entityType="category"
+                                            title="Delete Category"
+                                            onConfirm={() => deleteCategoryAction(cat._id)}
+                                            loading={deletingCategoryId === cat._id}
+                                        />
+
+                                        {/* <Button
+                                            variant="ghost"
+                                            size="icon"
+                                            className=" bg-transparent hover:bg-red-50 hover:text-red-600 transition-all duration-200"
+                                            aria-label={`category-${cat._id}-remove`}
+                                        >
+                                            <Trash2Icon size={16} strokeWidth={1.5} />
+                                        </Button> */}
+                                    </div>
                                 </TableCell>
                             </TableRow>
                         ))}

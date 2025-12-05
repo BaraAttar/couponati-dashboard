@@ -1,10 +1,9 @@
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function StoreDetailesSkeleton() {
     return (
         <div className="w-full space-y-6 pb-8">
-            {/* Store Header Skeleton */}
             <Card>
                 <CardHeader>
                     <div className="flex flex-col md:flex-row gap-6">
@@ -17,26 +16,7 @@ export default function StoreDetailesSkeleton() {
                     </div>
                 </CardHeader>
             </Card>
-
-            {/* Coupons Section Skeleton */}
-            <Card>
-                <CardHeader>
-                    <Skeleton className="h-6 w-1/3" />
-                </CardHeader>
-                <CardContent>
-                    <CouponTableSkeleton />
-                </CardContent>
-            </Card>
         </div>
     );
 }
 
-function CouponTableSkeleton() {
-    return (
-        <div className="space-y-3">
-            {[...Array(5)].map((_, i) => (
-                <Skeleton key={i} className="h-12 w-full" />
-            ))}
-        </div>
-    );
-}

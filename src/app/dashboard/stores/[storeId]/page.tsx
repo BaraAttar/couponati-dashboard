@@ -12,7 +12,8 @@ export default function Page() {
     }
 
     return (
-        <div className="m-2 flex flex-col md:flex-row md:space-x-4 space-y-4 md:space-y-0">
+        <div className="m-2 mr-5 md:space-x-4 space-y-4 md:space-y-0">
+            {/* <div className="w-full space-y-6 pb-8"> */}
             <StoreDetailes storeId={storeId as string} />
             <StoreCouponsList storeId={storeId as string} />
         </div>

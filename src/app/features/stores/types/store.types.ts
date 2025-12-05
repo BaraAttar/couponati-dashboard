@@ -30,6 +30,7 @@ export interface StoresListType extends BaseStore {
 export interface StoreType extends BaseStore {
     name: MultiLangField;
     description?: MultiLangField;
+    couponsCount?: number;
 }
 
 // نوع البيانات للـ Form (قبل الإرسال للـ API)

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react"; // 1. استيراد useCallback
 import { getStores } from "../services/storesService";
 import { useStoresListStore } from "../store/stores-list.store";
 
@@ -10,25 +10,33 @@ interface LoadStoresParams {
 }
 
 export function useStoresController() {
-    const { setStores, hasInitialLoad, markAsLoaded, setTotalCount, setRemainingPages, setPage, page, remainingPages } = useStoresListStore();
+    // قمت بجلب القيم التي نحتاجها
+    const {
+        setStores, hasInitialLoad, markAsLoaded,
+        setTotalCount, setRemainingPages, setPage,
+        page, remainingPages
+    } = useStoresListStore();
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const loadStores = async ({ name, limit = 10, page, force = false }: LoadStoresParams = {}) => {
-        // منع الجلب التلقائي المتكرر (بدون بحث)
-        if (!force && !name && hasInitialLoad && !page) return;
+    // 2. تغليف الدالة بـ useCallback
+    const loadStores = useCallback(async ({ name, limit = 10, page: paramPage, force = false }: LoadStoresParams = {}) => {
+
+        // ملاحظة: هنا استخدمت المتغيرات من الستور مباشرة، لذا يجب وضعها في الـ dependencies
+        if (!force && !name && hasInitialLoad && !paramPage) return;
 
         try {
             console.log("loadStores");
             setLoading(true);
             setError("");
 
-            // حدد أن الجلب الأول تم
             if (!name) {
                 markAsLoaded();
             }
 
-            const params = { name, page, limit };
+            // نستخدم paramPage الممرر، وإذا لم يوجد نرسل undefined (لا نعتمد على page الستور هنا لتجنب التعقيد)
+            const params = { name, page: paramPage, limit };
 
             const res = await getStores(params);
 
@@ -40,29 +48,29 @@ export function useStoresController() {
                     setRemainingPages(res.pagination.remainingPages);
                 }
             }
-
-            console.log(res);
         } catch (err) {
             console.error(err);
             setError("Unexpected error");
         } finally {
             setLoading(false);
         }
-    };
+    }, [hasInitialLoad, markAsLoaded, setStores, setPage, setTotalCount, setRemainingPages]);
+    // ^^^ هذه المصفوفة مهمة جداً: الدالة لن يعاد إنشاؤها إلا إذا تغيرت هذه القيم
 
-    const refreshStores = () => loadStores({ force: true });
-    const nextPage = () => {
-        if (remainingPages <= 0) {
-            return
-        }
-        loadStores({ page: page + 1 })
-    };
-    const previousPage = () => {
-        if (page == 1) {
-            return
-        }
-        loadStores({ page: page - 1 })
-    };
+    // 3. تغليف باقي الدوال المساعدة
+    const refreshStores = useCallback(() => {
+        loadStores({ force: true });
+    }, [loadStores]);
+
+    const nextPage = useCallback(() => {
+        if (remainingPages <= 0) return;
+        loadStores({ page: page + 1 });
+    }, [loadStores, page, remainingPages]);
+
+    const previousPage = useCallback(() => {
+        if (page === 1) return;
+        loadStores({ page: page - 1 });
+    }, [loadStores, page]);
 
     return {
         loadStores,

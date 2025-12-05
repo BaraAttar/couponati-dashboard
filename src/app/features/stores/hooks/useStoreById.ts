@@ -1,57 +1,48 @@
-import { useState, useEffect } from "react";
+import { useState, useCallback } from "react";
 import { AxiosError } from "axios";
 import { toast } from "sonner";
 import { getStoreById } from "../services/storesService";
 import { StoreType } from "../types/store.types";
 
-// ✅ Hook جديد - يجلب البيانات تلقائياً عند تغيير الـ id
-export function useStoreById(id: string | null) {
+export function useStoreDetailsController() {
     const [store, setStore] = useState<StoreType | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    useEffect(() => {
+    // نستخدم useCallback لمنع إنشاء الدالة مع كل render
+    const loadStore = useCallback(async (id: string) => {
         if (!id) return;
 
-        let cancelled = false;
+        try {
+            console.log("useStoreDetailsController");
+            setLoading(true);
+            setError("");
+            setStore(null); // تصفير الستور القديم (اختياري)
 
-        const fetchStore = async () => {
-            try {
-                setLoading(true);
-                setError("");
+            const res = await getStoreById(id);
 
-                const res = await getStoreById(id);
-
-                // تحقق إذا الـ component لسه موجود
-                if (!cancelled && res.success) {
-                    setStore(res.data);
-                }
-            } catch (err) {
-                console.log(err);
-                if (cancelled) return;
-
-                if (err instanceof AxiosError) {
-                    const msg = err.response?.data?.message ?? "Server error";
-                    toast.error(msg);
-                    setError(msg);
-                } else {
-                    setError("Unexpected error");
-                    toast.error("Unexpected error");
-                }
-            } finally {
-                if (!cancelled) {
-                    setLoading(false);
-                }
+            if (res.success) {
+                setStore(res.data);
             }
-        };
+        } catch (err) {
+            console.error(err);
+            if (err instanceof AxiosError) {
+                const msg = err.response?.data?.message ?? "Server error";
+                toast.error(msg);
+                setError(msg);
+            } else {
+                setError("Unexpected error");
+                toast.error("Unexpected error");
+            }
+        } finally {
+            setLoading(false);
+        }
+    }, []);
 
-        fetchStore();
-
-        // Cleanup function - يمنع memory leaks
-        return () => {
-            cancelled = true;
-        };
-    }, [id]); // ✅ فقط id في الـ dependencies
-
-    return { store, loading, error };
+    return {
+        store,
+        loading,
+        error,
+        loadStore
+    };
 }

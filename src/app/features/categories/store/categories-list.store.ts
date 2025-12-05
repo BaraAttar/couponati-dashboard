@@ -1,35 +1,55 @@
-import { create } from "zustand";
+import { createListStore } from "../../shared/store/useListStore";
 import { CategoriesListType } from "../types/category.types";
 
+const useCategoriesListStoreOriginal = createListStore<CategoriesListType>();
 
-interface CategoriesListState {
-    categories: CategoriesListType[];
-    hasInitialLoad: boolean;
+export function useCategoriesStore() {
+    const category = useCategoriesListStoreOriginal()
 
-    setCategories: (data: CategoriesListType[]) => void;
-    addCategory: (data: CategoriesListType) => void;
-    updateCategory: (id: string, data: Partial<CategoriesListType>) => void;  // ✅ إضافة
+    return {
+        categories: category.items,
+        setCategories: category.setItems,
+        addCategory: category.addItem,
+        updateCategory: category.updateItem,
+        deleteCategory: category.deleteItem,
+        markAsLoaded: category.markAsLoaded,
+        hasInitialLoad: category.hasInitialLoad,
+    }
 
-    markAsLoaded: () => void;
 }
 
-export const useCategoriesListStore = create<CategoriesListState>((set) => ({
-    categories: [],
-    hasInitialLoad: false,
+// import { create } from "zustand";
+// import { CategoriesListType } from "../types/category.types";
 
-    setCategories: (data) => set({ categories: data }),
 
-    addCategory: (data) =>
-        set((state) => ({
-            categories: [...state.categories, data],
-        })),
+// interface CategoriesListState {
+//     categories: CategoriesListType[];
+//     hasInitialLoad: boolean;
 
-    updateCategory: (id, data) =>
-        set((state) => ({
-            categories: state.categories.map((cat) =>
-                cat._id === id ? { ...cat, ...data } : cat
-            ),
-        })),
+//     setCategories: (data: CategoriesListType[]) => void;
+//     addCategory: (data: CategoriesListType) => void;
+//     updateCategory: (id: string, data: Partial<CategoriesListType>) => void;  // ✅ إضافة
 
-    markAsLoaded: () => set({ hasInitialLoad: true }),
-}));
+//     markAsLoaded: () => void;
+// }
+
+// export const useCategoriesListStore = create<CategoriesListState>((set) => ({
+//     categories: [],
+//     hasInitialLoad: false,
+
+//     setCategories: (data) => set({ categories: data }),
+
+//     addCategory: (data) =>
+//         set((state) => ({
+//             categories: [...state.categories, data],
+//         })),
+
+//     updateCategory: (id, data) =>
+//         set((state) => ({
+//             categories: state.categories.map((cat) =>
+//                 cat._id === id ? { ...cat, ...data } : cat
+//             ),
+//         })),
+
+//     markAsLoaded: () => set({ hasInitialLoad: true }),
+// }));

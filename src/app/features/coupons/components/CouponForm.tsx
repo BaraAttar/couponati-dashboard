@@ -70,11 +70,11 @@ export default function CouponForm({
         const newErrors: Record<string, string> = {};
 
         if (!formData.code.trim()) {
-            newErrors.code = 'كود الكوبون مطلوب';
+            newErrors.code = 'Coupon code is required';
         }
 
         if (formData.discount < 0 || formData.discount > 100) {
-            newErrors.discount = 'الخصم يجب أن يكون بين 0 و 100';
+            newErrors.discount = 'Discount must be between 0 and 100';
         }
 
         setErrors(newErrors);
@@ -108,7 +108,7 @@ export default function CouponForm({
         }
 
         if (!token) {
-            toast.error('الرجاء تسجيل الدخول أولاً');
+            toast.error('Please log in first');
             return;
         }
 
@@ -140,7 +140,7 @@ export default function CouponForm({
                 if (response?.success) {
                     onSuccess?.();
                 } else {
-                    toast.error('فشل إنشاء الكوبون');
+                    toast.error('Failed to create coupon');
                 }
             } else if (mode === 'edit' && coupon) {
                 const updateBody = {
@@ -167,12 +167,12 @@ export default function CouponForm({
                 if (response?.success) {
                     onSuccess?.();
                 } else {
-                    toast.error('فشل تحديث الكوبون');
+                    toast.error('Failed to update coupon');
                 }
             }
         } catch (error: unknown) {
             const errorMessage =
-                error instanceof Error ? error.message : 'حدث خطأ غير متوقع';
+                error instanceof Error ? error.message : 'An unexpected error occurred';
             toast.error(errorMessage);
         } finally {
             setLoading(false);
@@ -180,14 +180,14 @@ export default function CouponForm({
     };
 
     return (
-        <form onSubmit={onSubmit} className="space-y-4">
+        <form onSubmit={onSubmit} className="space-y-4 p-5">
             {/* Coupon Code */}
             <div className="space-y-2">
-                <Label htmlFor="code">كود الكوبون *</Label>
+                <Label htmlFor="code">Coupon Code *</Label>
                 <Input
                     id="code"
                     name="code"
-                    placeholder="مثال: SAVE20"
+                    placeholder="e.g., SAVE20"
                     value={formData.code}
                     onChange={handleInputChange}
                     disabled={loading}
@@ -199,50 +199,33 @@ export default function CouponForm({
             </div>
 
             {/* Discount */}
-            <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                    <Label htmlFor="discount">نسبة الخصم (%) *</Label>
-                    <Input
-                        id="discount"
-                        name="discount"
-                        type="number"
-                        min="0"
-                        max="100"
-                        placeholder="20"
-                        value={formData.discount}
-                        onChange={handleInputChange}
-                        disabled={loading}
-                    />
-                    {errors.discount && (
-                        <p className="text-sm text-destructive">
-                            {errors.discount}
-                        </p>
-                    )}
-                </div>
-
-                {/* Used Count */}
-                <div className="space-y-2">
-                    <Label htmlFor="usedCount">مرات الاستخدام</Label>
-                    <Input
-                        id="usedCount"
-                        name="usedCount"
-                        type="number"
-                        min="0"
-                        placeholder="0"
-                        value={formData.usedCount}
-                        onChange={handleInputChange}
-                        disabled={loading || mode === 'create'}
-                    />
-                </div>
+            <div className="space-y-2">
+                <Label htmlFor="discount">Discount Percentage (%) *</Label>
+                <Input
+                    id="discount"
+                    name="discount"
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder="20"
+                    value={formData.discount}
+                    onChange={handleInputChange}
+                    disabled={loading}
+                />
+                {errors.discount && (
+                    <p className="text-sm text-destructive">
+                        {errors.discount}
+                    </p>
+                )}
             </div>
 
             {/* Description AR */}
             <div className="space-y-2">
-                <Label htmlFor="descriptionAr">الوصف بالعربية</Label>
+                <Label htmlFor="descriptionAr">Description (Arabic)</Label>
                 <Textarea
                     id="descriptionAr"
                     name="descriptionAr"
-                    placeholder="أضف وصفاً للكوبون..."
+                    placeholder="Add a description for the coupon..."
                     value={formData.descriptionAr}
                     onChange={handleInputChange}
                     disabled={loading}
@@ -252,7 +235,7 @@ export default function CouponForm({
 
             {/* Description EN */}
             <div className="space-y-2">
-                <Label htmlFor="descriptionEn">الوصف بالإنجليزية</Label>
+                <Label htmlFor="descriptionEn">Description (English)</Label>
                 <Textarea
                     id="descriptionEn"
                     name="descriptionEn"
@@ -266,7 +249,7 @@ export default function CouponForm({
 
             {/* Expiry Date */}
             <div className="space-y-2">
-                <Label htmlFor="expiryDate">تاريخ الانتهاء</Label>
+                <Label htmlFor="expiryDate">Expiry Date</Label>
                 <Input
                     id="expiryDate"
                     name="expiryDate"
@@ -291,7 +274,7 @@ export default function CouponForm({
                     disabled={loading}
                 />
                 <Label htmlFor="active" className="cursor-pointer flex-1">
-                    {formData.active ? 'الكوبون مفعل' : 'الكوبون معطل'}
+                    {formData.active ? 'Coupon is Active' : 'Coupon is Inactive'}
                 </Label>
             </div>
 
@@ -303,11 +286,11 @@ export default function CouponForm({
                     onClick={onCancel}
                     disabled={loading}
                 >
-                    إلغاء
+                    Cancel
                 </Button>
                 <Button type="submit" disabled={loading}>
                     {loading && <span className="animate-spin me-2">⏳</span>}
-                    {mode === 'create' ? 'إنشاء الكوبون' : 'تحديث الكوبون'}
+                    {mode === 'create' ? 'Create Coupon' : 'Update Coupon'}
                 </Button>
             </div>
         </form>

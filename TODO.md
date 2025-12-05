@@ -1,30 +1,19 @@
 # TODO List – Project Dashboard
 
 ## 🔹 UI/UX Improvements
-- [ ] Add Create and Update Category Forms Dialog
-- [ ] Create coupon form
-- [ ] Update coupon form
-- [ ] Coupon page table
-- [ ] Coupon page FormWrapper
+- [ ] Add Create and Update Banner Forms Dialog
+- [ ] Create Banner form
+- [ ] Update Banner form
+- [ ] Banner table
+- [ ] Date Picker
 
 ## 🔹 Features
-- [x] Coupon Types
-- [x] Coupon zostand store
-- [x] use shared store for coupons
-- [x] compleat stores pagination feature
-- [ ] use shared crud serves for coupons
-
-- [ ] remove store,category creat,update worpers
- 
-- [ ] Add coupon 
-- [ ] Update coupon 
-- [ ] Delete / Soft-delete coupon
+- [ ] Banner Types
+- [ ] Banners Zustan store
+- [ ] Banners features add, get, updage, delete
 
 - [ ] use shared store for stores
-- [ ] use shared crud serves for stores
 - [ ] use shared store for categories
-- [ ] use shared crud serves for categories
-
 - [ ] Inputs validations (auth, store, category, coupon)
 - [ ] Integration / e2e tests
 

@@ -5,9 +5,9 @@ export default function StoreDetailesError({ error }: { error: string }) {
     <div className="w-full h-screen flex items-center justify-center">
       <Card className="border-destructive">
         <CardHeader>
-          <CardTitle className="text-destructive">خطأ</CardTitle>
+          <CardTitle className="text-destructive">Error</CardTitle>
           <CardDescription>
-            {error || 'لم يتم العثور على المتجر'}
+            {error || 'Store not found'}
           </CardDescription>
         </CardHeader>
       </Card>

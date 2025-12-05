@@ -17,7 +17,6 @@ export function updateStore(token: string, body: UpdateStoreBody) {
     return putRequest<UpdateStoreBody, ApiResponse<StoreType>>("store", token, body);
 }
 
-// TODO: delete function
 export function deleteStore(token: string, id: string) {
     return deleteRequest<ApiResponse<void>>("store", token, id);
 }

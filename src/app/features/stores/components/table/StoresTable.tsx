@@ -1,5 +1,5 @@
 "use client"
-import { Trash2Icon, Loader } from 'lucide-react'
+import { Trash2Icon, Loader, Store } from 'lucide-react'
 
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/Button'
@@ -12,6 +12,7 @@ import PaginationWithPrimaryButton from './pagination'
 import { useDeleteStore } from '../../hooks/useDeleteStore'
 import { useRouter } from "next/navigation";
 import UpdateStoreDialog from '../form/UpdateStoreDialog'
+import { ConfirmDialog } from '@/components/confirm-dialog'
 
 const StoresTable = () => {
     const router = useRouter();
@@ -22,8 +23,7 @@ const StoresTable = () => {
 
     useEffect(() => {
         loadStores();
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [loadStores]);
 
     if (loading) {
         return <StoresTableSkeleton />
@@ -33,7 +33,7 @@ const StoresTable = () => {
         return <div className="text-red-500">{error}</div>;
     }
 
-    function handleDeletStore(id: string) {
+    function handleDeleteStore(id: string) {
         deleteStoreAction(id)
     }
 
@@ -59,14 +59,23 @@ const StoresTable = () => {
                             <TableRow key={item._id} className='has-data-[state=checked]:bg-muted/50'>
                                 <TableCell>
                                     <div className='flex items-center gap-3 p-1'>
+
+                                        {/* Store Icon */}
                                         <Avatar className='rounded-sm'>
-                                            <AvatarImage src={item.icon ?? ""} alt={item.icon ?? ""} />
-                                            {/* <AvatarFallback className='text-xs'>{item.fallback}</AvatarFallback> */}
+                                            {item.icon ?
+                                                <AvatarImage src={item.icon ?? ""} alt={item.icon ?? ""} />
+                                                :
+                                                <div className="h-full w-full flex items-center justify-center bg-gray-100 text-gray-400 rounded-lg border">
+                                                    <Store size={20} />
+                                                </div>
+                                            }
                                         </Avatar>
+
+                                        {/* Store Name */}
                                         <div>
                                             <div
                                                 className='font-medium cursor-pointer'
-                                                onClick={() => { handleShowStoreDetailes(item._id) }} // TODO
+                                                onClick={() => { handleShowStoreDetailes(item._id) }}
                                             >{item.name}</div>
                                             <span className="text-muted-foreground mt-0.5 text-xs truncate block min-w-[50px] max-w-[400px]">
                                                 {/* <span className="text-muted-foreground mt-0.5 text-xs truncate block"> */}
@@ -76,19 +85,33 @@ const StoresTable = () => {
                                         </div>
                                     </div>
                                 </TableCell>
-                                <TableCell>{item.active === true ? "true" : "false"}</TableCell>
-                                <TableCell>{item.coupons?.length}</TableCell>
-                                <TableCell className='flex items-center gap-1'>
-                                    <UpdateStoreDialog storeId={item._id} />
-                                    <Button
-                                        variant='ghost'
-                                        size='icon'
-                                        className='rounded-full'
-                                        aria-label={`product-${item._id}-remove`}
-                                        onClick={() => handleDeletStore(item._id)}
+
+                                {/* ✅ Active (تجميل الحالة) */}
+                                <TableCell>
+                                    <span
+                                        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium border ${item.active
+                                            ? "bg-zinc-900 text-white border-zinc-900" // خلفية داكنة ونص أبيض
+                                            : "bg-white text-zinc-500 border-zinc-200"
+                                            }`}
                                     >
-                                        {deletingStoreId === item._id ? <Loader className="animate-spin" size={18} strokeWidth={1.5} /> : <Trash2Icon size={18} strokeWidth={1.5} />}
-                                    </Button>
+                                        <span className={`h-1.5 w-1.5 rounded-full ${item.active ? "bg-green-400" : "bg-zinc-300"}`} />
+                                        {item.active ? "Active" : "Inactive"}
+                                    </span>
+                                </TableCell>
+
+                                <TableCell>{item.coupons?.length}</TableCell>
+
+                                {/* Actions */}
+                                <TableCell >
+                                    <div className='flex items-center justify-center gap-2'>
+                                        <UpdateStoreDialog storeId={item._id} />
+                                        <ConfirmDialog
+                                            entityType="store"
+                                            title="Delete Store"
+                                            onConfirm={() => handleDeleteStore(item._id)}
+                                            loading={deletingStoreId === item._id}
+                                        />
+                                    </div>
                                 </TableCell>
                             </TableRow>
                         ))}

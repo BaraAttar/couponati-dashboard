@@ -1,16 +1,17 @@
-import { useState } from "react";
-import { useCategoriesListStore } from "../store/categories-list.store";
+import { useCallback, useState } from "react";
 import { getCategories } from "../services/categoriesService";
+import { useCategoriesStore } from "../store/categories-list.store";
 
 export function useCategoriesController() {
-    const { setCategories, hasInitialLoad, markAsLoaded } = useCategoriesListStore();
+    const { setCategories, hasInitialLoad, markAsLoaded } = useCategoriesStore();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const loadCategories = async (name?: string, force = false) => {
+    const loadCategories = useCallback(async (name?: string, force = false) => {
         if (!force && !name && hasInitialLoad) return;
 
         try {
+            console.log("loadCategories");
             setLoading(true);
             setError("");
 
@@ -19,7 +20,8 @@ export function useCategoriesController() {
                 markAsLoaded();
             }
 
-            const res = await getCategories(name);
+            const params = { name };
+            const res = await getCategories(params);
 
             if (res.success) {
                 setCategories(res.data);
@@ -31,9 +33,9 @@ export function useCategoriesController() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [hasInitialLoad, setCategories, markAsLoaded]);
 
-    const refreshCategories = () => loadCategories(undefined, true);
+    const refreshCategories = useCallback(() => loadCategories(undefined, true), [loadCategories]);
 
 
     return { loadCategories, refreshCategories, loading, error }

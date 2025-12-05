@@ -3,20 +3,21 @@
 import { useState } from "react";
 import Cookies from "js-cookie";
 import { toast } from "sonner";
-import { AxiosError } from "axios";
-import { postCategory } from "../services/categoriesService";
+import { createCategory } from "../services/categoriesService";
 import { CategoriesListType, CreateCategoryBody } from "../types/category.types";
-import { useCategoriesListStore } from "../store/categories-list.store";
+import { useCategoriesStore } from "../store/categories-list.store";
 import { usePathname } from "next/navigation";
+import { getErrorMessage } from "../../shared/error/errorHandler";
 
 export function useCreateCategory() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
-    const addCategory = useCategoriesListStore(state => state.addCategory);
+    const { addCategory } = useCategoriesStore();
     const pathname = usePathname();
     const locale = pathname.startsWith("/ar") ? "ar" : "en";
 
-    const createCategory = async (body: CreateCategoryBody) => {
+    // Modified to accept onSuccess
+    const createCategoryAction = async (body: CreateCategoryBody, onSuccess?: () => void) => {
         try {
             setLoading(true);
             setError("");
@@ -28,9 +29,11 @@ export function useCreateCategory() {
                 return;
             }
 
-            const res = await postCategory(body, token);
+            const res = await createCategory(token, body);
 
             if (res.success) {
+                onSuccess?.();
+
                 toast.success("Category created successfully");
                 console.log(res.data);
 
@@ -39,17 +42,11 @@ export function useCreateCategory() {
                     name: res.data.name[locale],
                 } as CategoriesListType);
             }
-        } catch (err) {
-            if (err instanceof AxiosError) {
-                const msg = err.response?.data?.message ?? "Server error";
-                setError(msg);
-                toast.error(msg);
-            } else {
-                setError("Unexpected error");
-                toast.error("Unexpected error");
-            }
-
-            throw err;
+        } catch (error) {
+            console.log(error);
+            const msg = getErrorMessage(error);
+            setError(msg);
+            toast.error(msg);
         } finally {
             setLoading(false);
         }
@@ -58,6 +55,6 @@ export function useCreateCategory() {
     return {
         loading,
         error,
-        createCategory,
+        createCategoryAction,
     };
 }
