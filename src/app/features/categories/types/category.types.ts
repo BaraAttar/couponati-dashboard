@@ -1,4 +1,4 @@
-export interface BaceCategory {
+export interface BaseCategory {
     _id: string;
     active: boolean;
     order: number;
@@ -7,11 +7,12 @@ export interface BaceCategory {
     updatedAt: Date;
 }
 
-export interface CategoriesListType extends BaceCategory {
+export interface CategoriesListType extends BaseCategory {
     name: string;
+    storesCount?: number;
 }
 
-export interface CategoryType extends BaceCategory {
+export interface CategoryType extends BaseCategory {
     name: {
         ar: string;
         en: string;

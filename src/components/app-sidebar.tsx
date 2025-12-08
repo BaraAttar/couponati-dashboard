@@ -9,9 +9,9 @@ import { usePathname } from "next/navigation"
 
 const links = [
     { label: "Overview", href: "/dashboard/overview" },
+    { label: "Banners", href: "/dashboard/banners" },
     { label: "Categories", href: "/dashboard/categories" },
     { label: "Stores", href: "/dashboard/stores" },
-    { label: "Coupons", href: "/dashboard/coupons" },
 ]
 
 export default function SimpleSidebar({ open = true }) {

@@ -63,7 +63,7 @@ const CategoriesTable = () => {
                                             <div className="font-semibold text-sm text-foreground flex items-center gap-2">
                                                 {cat.name}
                                             </div>
-                                            <span className="text-xs text-muted-foreground">Product Count: 0</span>
+                                            <span className="text-xs text-muted-foreground">stores Count: {cat.storesCount}</span>
                                         </div>
                                     </div>
                                 </TableCell>
