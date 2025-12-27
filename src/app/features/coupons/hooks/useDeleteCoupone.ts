@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import Cookies from "js-cookie";
 import { toast } from 'sonner';
 import { useCouponsStore } from '../store/coupons-list.store';
 import { deleteCoupon } from '../services/couponsService';
@@ -23,19 +22,10 @@ export function useDeleteCoupon() {
             setLoading(true);
             setError('');
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            // استدعاء السيرفس
-            const res = await deleteCoupon(token, id);
+            const res = await deleteCoupon(id);
 
             if (res.success) {
-                // 1. تحديث القائمة فوراً
                 deleteCouponFromList(id);
-                // 2. رسالة نجاح
                 toast.success(res.message || "Coupon deleted successfully");
             }
         } catch (error) {
@@ -49,7 +39,7 @@ export function useDeleteCoupon() {
     };
 
     return {
-        deletingCouponId, // نحتاجها عشان نظهر Spinner مكان أيقونة الحذف
+        deletingCouponId,
         loading,
         error,
         deleteCouponAction

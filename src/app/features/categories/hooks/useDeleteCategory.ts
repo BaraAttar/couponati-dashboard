@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import Cookies from "js-cookie";
 import { toast } from 'sonner';
 import { getErrorMessage } from '../../shared/error/errorHandler';
 import { useCategoriesStore } from '../store/categories-list.store';
@@ -21,13 +20,7 @@ export function useDeleteCategory() {
             setLoading(true);
             setError('');
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await deleteCategory(token, id);
+            const res = await deleteCategory(id);
 
             if (res.success) {
                 deleteCategoryFromList(id);

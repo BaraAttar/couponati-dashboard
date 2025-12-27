@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { createCoupon } from "../services/couponsService";
 import { CouponsListType, CreateCouponBody } from "../types/coupon.types";
@@ -22,13 +21,7 @@ export function useCreateCoupon() {
             setError("");
             console.log("createCoupon:", body);
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await createCoupon(token, body);
+            const res = await createCoupon(body);
 
             if (res.success) {
                 onSuccess?.();

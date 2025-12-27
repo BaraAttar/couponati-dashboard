@@ -9,14 +9,14 @@ export function getStoreById(id: string) {
     return getByIdRequest<StoreDetailsResponse>("store", id);
 }
 
-export function createStore(token: string, body: StoreFormData) {
-    return postRequest<StoreFormData, ApiResponse<StoreType>>("store", token, body);
+export function createStore(body: StoreFormData) {
+    return postRequest<StoreFormData, ApiResponse<StoreType>>("store", body);
 }
 
-export function updateStore(token: string, body: UpdateStoreBody) {
-    return putRequest<UpdateStoreBody, ApiResponse<StoreType>>("store", token, body);
+export function updateStore(body: UpdateStoreBody) {
+    return putRequest<UpdateStoreBody, ApiResponse<StoreType>>("store", body);
 }
 
-export function deleteStore(token: string, id: string) {
-    return deleteRequest<ApiResponse<void>>("store", token, id);
+export function deleteStore(id: string) {
+    return deleteRequest<ApiResponse<void>>("store", id);
 }

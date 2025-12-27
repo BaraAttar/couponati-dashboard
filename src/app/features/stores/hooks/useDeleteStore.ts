@@ -2,7 +2,6 @@ import { toast } from 'sonner';
 import { useStoresListStore } from '../store/stores-list.store';
 import { deleteStore } from '../services/storesService';
 import { useState } from 'react';
-import Cookies from "js-cookie";
 import { getErrorMessage } from '../../shared/error/errorHandler';
 
 export function useDeleteStore() {
@@ -18,13 +17,7 @@ export function useDeleteStore() {
             setError('')
             console.log(`deleting store: ${id}`);
 
-            const token = Cookies.get("token");
-            if (token === undefined) {
-                console.log("no token");
-                return;
-            }
-
-            const res = await deleteStore(token, id);
+            const res = await deleteStore(id);
             if (res.success) {
                 deleteStoreInList(id)
                 toast.success(res.message)

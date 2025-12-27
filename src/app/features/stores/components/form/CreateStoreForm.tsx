@@ -104,25 +104,29 @@ export default function CreateStoreForm({ onSuccess }: { onSuccess?: () => void 
                         category
                     }))}
                 />
-                <CardTitle>Icon</CardTitle>
+                <CardTitle>Icon URL</CardTitle>
                 <Input
-                    id="icon"
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setFormData((prev: StoreFormData) => ({
-                        ...prev,
-                        icon: e.target.files?.[0] || null
-                    }))}
+                    type="text"
+                    value={formData.icon ?? ""}
+                    placeholder="https://cdn.example.com/icon.png"
+                    onChange={(e) =>
+                        setFormData(prev => ({
+                            ...prev,
+                            icon: e.target.value
+                        }))
+                    }
                 />
-                <CardTitle>Banner</CardTitle>
+                <CardTitle>Banner URL</CardTitle>
                 <Input
-                    id="banner"
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => setFormData((prev: StoreFormData) => ({
-                        ...prev,
-                        banner: e.target.files?.[0] || null
-                    }))}
+                    type="text"
+                    value={formData.banner ?? ""}
+                    placeholder="https://cdn.example.com/banner.png"
+                    onChange={(e) =>
+                        setFormData(prev => ({
+                            ...prev,
+                            banner: e.target.value
+                        }))
+                    }
                 />
                 <CardTitle>Link</CardTitle>
                 <div className='relative'>

@@ -22,13 +22,7 @@ export function useUpdateCoupon() {
             setError("");
             console.log(body);
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await updateCoupon(body, token);
+            const res = await updateCoupon(body);
 
             if (res.success) {
                 onSuccess?.();

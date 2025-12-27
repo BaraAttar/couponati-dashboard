@@ -17,7 +17,7 @@ export function useStoreDetailsController() {
             console.log("useStoreDetailsController");
             setLoading(true);
             setError("");
-            setStore(null); // تصفير الستور القديم (اختياري)
+            setStore(null);
 
             const res = await getStoreById(id);
 

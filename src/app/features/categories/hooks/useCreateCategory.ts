@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { createCategory } from "../services/categoriesService";
 import { CategoriesListType, CreateCategoryBody } from "../types/category.types";
@@ -23,13 +22,7 @@ export function useCreateCategory() {
             setError("");
             console.log("createCategory:", body);
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await createCategory(token, body);
+            const res = await createCategory(body);
 
             if (res.success) {
                 onSuccess?.();

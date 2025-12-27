@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { updateCategory } from "../services/categoriesService";
 import { UpdateCategoryBody } from "../types/category.types";
@@ -22,13 +21,7 @@ export function useUpdateCategory() {
             setError("");
             console.log(body);
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await updateCategory(token, body);
+            const res = await updateCategory(body);
 
             if (res.success) {
                 onSuccess?.();

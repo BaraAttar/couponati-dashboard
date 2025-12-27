@@ -9,14 +9,14 @@ export function getBannerById(id: string) {
     return getByIdRequest<BannersDetailsResponse>("banner", id);
 }
 
-export function createBanner(token: string, body: CreateBannerBody) {
-    return postRequest<CreateBannerBody, ApiResponse<BannerType>>("banner", token, body);
+export function createBanner(body: CreateBannerBody) {
+    return postRequest<CreateBannerBody, ApiResponse<BannerType>>("banner", body);
 }
 
-export function updateBanner(token: string, body: UpdateBannerBody & { id: string }) {
-    return putRequest<UpdateBannerBody & { id: string }, ApiResponse<BannerType>>("banner", token, body);
+export function updateBanner(body: UpdateBannerBody & { id: string }) {
+    return putRequest<UpdateBannerBody & { id: string }, ApiResponse<BannerType>>("banner", body);
 }
 
-export function deleteBanner(token: string, id: string) {
-    return deleteRequest<ApiResponse<void>>("banner", token, id);
+export function deleteBanner(id: string) {
+    return deleteRequest<ApiResponse<void>>("banner", id);
 }

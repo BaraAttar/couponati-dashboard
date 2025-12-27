@@ -1,16 +1,14 @@
 "use client"
-import { ImageIcon } from 'lucide-react'
 import { useEffect } from 'react'
 
-import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-
 import { useBannersController } from '../../hooks/useBannersController'
 import { useBannersStore } from '../../store/banners-list.store'
 import BannersTableSkeleton from './BannersTableSkeleton'
 import UpdateBannerDialog from '../form/UpdateBannerDialog'
 import { ConfirmDialog } from '@/components/confirm-dialog'
 import { useDeleteBanner } from '../../hooks/useDeleteBanner'
+import { ImageZoomDialog } from './image-zoom-dialog'
 
 const BannersTable = () => {
     const { banners } = useBannersStore()
@@ -30,8 +28,8 @@ const BannersTable = () => {
                 <Table>
                     <TableHeader>
                         <TableRow className='hover:bg-transparent bg-gray-50/50 border-b border-gray-100'>
-                            <TableHead className='w-[80px] text-center'>#</TableHead>
-                            <TableHead>Banner Details</TableHead>
+                            <TableHead className='w-20 text-center'>#</TableHead>
+                            <TableHead>Banner</TableHead>
                             <TableHead>Link</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead className="text-center">Actions</TableHead>
@@ -45,23 +43,15 @@ const BannersTable = () => {
                                     {banner.order}
                                 </TableCell>
 
-                                {/* Banner Info */}
+                                {/* Banner Info with Image Zoom */}
                                 <TableCell>
                                     <div className='flex items-center gap-4'>
-                                        <div className="h-10 w-16 overflow-hidden rounded-md border bg-gray-50 relative">
-                                            {/* Using standard img for rectangular banner preview, or Avatar */}
-                                            {banner.image ? (
-                                                <img
-                                                    src={banner.image}
-                                                    alt={banner.name}
-                                                    className="h-full w-full object-cover"
-                                                />
-                                            ) : (
-                                                <div className="h-full w-full flex items-center justify-center text-gray-400">
-                                                    <ImageIcon size={16} />
-                                                </div>
-                                            )}
-                                        </div>
+                                        <ImageZoomDialog
+                                            src={banner.image}
+                                            alt={banner.name}
+                                            className="h-12 w-24"
+                                        />
+
                                         <div className="flex flex-col gap-0.5">
                                             <div className="font-semibold text-sm text-foreground">
                                                 {banner.name}

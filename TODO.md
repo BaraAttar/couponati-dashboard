@@ -8,9 +8,9 @@
 - [ ] Date Picker
 
 ## 🔹 Features
-- [ ] Banner Types
-- [ ] Banners Zustan store
-- [ ] Banners features add, get, updage, delete
+- [x] Banner Types
+- [x] Banners Zustan store
+- [x] Banners features add, get, updage, delete
 
 - [ ] use shared store for stores
 - [ ] use shared store for categories

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { updateStore } from "../services/storesService";
 import { UpdateStoreBody } from "../types/store.types";
@@ -24,13 +23,7 @@ export function useUpdateStore() {
             setError("");
             console.log(body);
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await updateStore(token, body);
+            const res = await updateStore(body);
 
             if (res.success) {
                 onSuccess?.();

@@ -37,9 +37,9 @@ export interface StoreType extends BaseStore {
 export interface StoreFormData {
     name: MultiLangField;
     description: MultiLangField;
-    category: string[]; // سيتم تحويلها لـ categoryIds
-    icon: File | null;
-    banner: File | null;
+    category: string[];
+    icon: string | null;
+    banner: string | null;
     link: string | null;
     active: boolean;
 }

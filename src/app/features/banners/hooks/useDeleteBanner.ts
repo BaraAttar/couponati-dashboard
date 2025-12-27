@@ -18,13 +18,7 @@ export function useDeleteBanner() {
             setLoading(true);
             setError('');
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await deleteBanner(token, id);
+            const res = await deleteBanner(id);
 
             if (res.success) {
                 deleteBannerFromList(id);

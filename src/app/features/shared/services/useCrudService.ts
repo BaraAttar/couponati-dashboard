@@ -1,16 +1,28 @@
-import axios, { AxiosError } from "axios";
+import axios, { AxiosError, InternalAxiosRequestConfig } from "axios";
+import Cookies from "js-cookie";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 if (!API_URL) throw new Error("NEXT_PUBLIC_API_URL is not defined");
 
-const ADMIN_PREFIX = `${API_URL}/admin`;
+// 1. إعداد Axios Instance
+const apiClient = axios.create({
+    baseURL: API_URL,
+    headers: { "Content-Type": "application/json" },
+});
 
-const JSON_HEADERS = { "Content-Type": "application/json" };
+// 2. إعداد Interceptor لحقن التوكن تلقائياً
+apiClient.interceptors.request.use(
+    (config: InternalAxiosRequestConfig) => {
+        const token = Cookies.get("token");
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+    },
+    (error) => Promise.reject(error)
+);
 
-function authHeaders(token: string) {
-    return { Authorization: `Bearer ${token}` };
-}
-
+// Helper function to handle errors
 function normalizeError(error: unknown): never {
     if (error instanceof AxiosError) {
         const response = error.response;
@@ -24,87 +36,80 @@ function normalizeError(error: unknown): never {
     throw { message: "Unexpected error", status: 500 };
 }
 
-// get
+const ADMIN_PREFIX = "/admin"; // نستخدم مسار نسبي لأن baseURL محدد
+
+// ==========================================================
+// الدوال المعدلة (بدون تمرير token)
+// ==========================================================
+
+// GET
 export async function getRequest<TResponse>(
     endpoint: string,
     params?: Record<string, string | number | boolean>
 ): Promise<TResponse> {
     try {
-        const res = await axios.get(`${API_URL}/${endpoint}`, {
-            params,
-            headers: JSON_HEADERS,
-        });
+        // لاحظ: لم نعد نمرر التوكن، الانترسبتور سيقوم بالمهمة
+        const res = await apiClient.get(`/${endpoint}`, { params });
         return res.data;
     } catch (error) {
         normalizeError(error);
     }
 }
 
-// get by id
+// GET BY ID
 export async function getByIdRequest<TResponse>(
     endpoint: string,
     id: string
 ): Promise<TResponse> {
     try {
-        const res = await axios.get(`${API_URL}/${endpoint}/${id}`, {
-            headers: JSON_HEADERS,
-        });
+        const res = await apiClient.get(`/${endpoint}/${id}`);
         return res.data;
     } catch (error) {
         normalizeError(error);
     }
 }
 
-// create
+// CREATE (POST) - تم إزالة معامل token
 export async function postRequest<Tbody, TResponse>(
     endpoint: string,
-    token: string,
     body: Tbody
 ): Promise<TResponse> {
     try {
-        const res = await axios.post(
-            `${ADMIN_PREFIX}/${endpoint}`,
-            body,
-            { headers: authHeaders(token) }
-        );
+        // نفترض أن كل عمليات الـ POST تذهب لـ /admin حسب الكود القديم
+        // أو يمكنك تمرير المسار كاملاً في الـ endpoint
+        const url = endpoint.startsWith("admin") ? `/${endpoint}` : `${ADMIN_PREFIX}/${endpoint}`;
+
+        const res = await apiClient.post(url, body);
         return res.data;
     } catch (error) {
         normalizeError(error);
     }
 }
 
-// update
-export async function putRequest<
-    Tbody extends { id: string },
-    TResponse
->(
+// UPDATE (PUT) - تم إزالة معامل token
+export async function putRequest<Tbody extends { id: string }, TResponse>(
     endpoint: string,
-    token: string,
     body: Tbody
 ): Promise<TResponse> {
     try {
-        const res = await axios.put(
-            `${ADMIN_PREFIX}/${endpoint}/${body.id}`,
-            body,
-            { headers: authHeaders(token) }
-        );
+        const url = endpoint.startsWith("admin") ? `/${endpoint}/${body.id}` : `${ADMIN_PREFIX}/${endpoint}/${body.id}`;
+
+        const res = await apiClient.put(url, body);
         return res.data;
     } catch (error) {
         normalizeError(error);
     }
 }
 
-// delete
+// DELETE - تم إزالة معامل token
 export async function deleteRequest<TResponse = void>(
     endpoint: string,
-    token: string,
     id: string,
 ): Promise<TResponse> {
     try {
-        const res = await axios.delete(
-            `${ADMIN_PREFIX}/${endpoint}/${id}`,
-            { headers: authHeaders(token) }
-        );
+        const url = endpoint.startsWith("admin") ? `/${endpoint}/${id}` : `${ADMIN_PREFIX}/${endpoint}/${id}`;
+
+        const res = await apiClient.delete(url);
         return res.data;
     } catch (error) {
         normalizeError(error);

@@ -32,7 +32,7 @@ const CategoriesTable = () => {
                 <Table>
                     <TableHeader>
                         <TableRow className='hover:bg-transparent bg-gray-50/50 border-b border-gray-100'>
-                            <TableHead className='w-[80px] text-center'>#</TableHead>
+                            <TableHead className='w-20 text-center'>#</TableHead>
                             <TableHead>Category</TableHead>
                             <TableHead>Status</TableHead>
                             <TableHead>Created At</TableHead>

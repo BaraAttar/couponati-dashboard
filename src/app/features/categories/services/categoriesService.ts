@@ -9,14 +9,14 @@ export function getCategoryById(id: string) {
     return getByIdRequest<CategoriesDetailsResponse>("category", id);
 }
 
-export function createCategory(token: string, body: CreateCategoryBody) {
-    return postRequest<CreateCategoryBody, ApiResponse<CategoryType>>("category", token, body);
+export function createCategory(body: CreateCategoryBody) {
+    return postRequest<CreateCategoryBody, ApiResponse<CategoryType>>("category", body);
 }
 
-export function updateCategory(token: string, body: UpdateCategoryBody) {
-    return putRequest<UpdateCategoryBody, ApiResponse<CategoryType>>("category", token, body);
+export function updateCategory(body: UpdateCategoryBody) {
+    return putRequest<UpdateCategoryBody, ApiResponse<CategoryType>>("category", body);
 }
 
-export function deleteCategory(token: string, id: string) {
-    return deleteRequest<ApiResponse<void>>("category", token, id);
+export function deleteCategory(id: string) {
+    return deleteRequest<ApiResponse<void>>("category", id);
 }

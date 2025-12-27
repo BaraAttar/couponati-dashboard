@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { updateBanner } from "../services/bannersService";
 import { UpdateBannerBody } from "../types/banner.types";
@@ -16,13 +15,7 @@ export function useUpdateBanner() {
             setLoading(true);
             setError("");
 
-            const token = Cookies.get("token");
-            if (!token) {
-                toast.error("Unauthorized");
-                return;
-            }
-
-            const res = await updateBanner(token, { id, ...body });
+            const res = await updateBanner({ id, ...body });
 
             if (res.success) {
                 onSuccess?.();

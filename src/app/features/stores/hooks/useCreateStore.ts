@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { createStore } from "../services/storesService";
 import { StoreFormData } from "../types/store.types";
-import Cookies from "js-cookie";
 import { toast } from "sonner";
 import { usePathname } from "next/navigation";
 import { useStoresListStore } from "../store/stores-list.store";
@@ -18,21 +17,14 @@ export function useCreateStore() {
         try {
             setLoading(true);
             setError("");
-            console.log("createStore:", body);
-            const token = Cookies.get("token");
-            if (token === undefined) {
-                console.log("no token");
-                return;
-            }
 
-            const res = await createStore(token, body);
+            const res = await createStore(body);
 
             if (res.success) {
                 onSuccess?.();
                 console.log(res.data);
                 toast.success("Store created successfully");
 
-                // ✅ إضافة المتجر الجديد للقائمة
                 addStore({
                     ...res.data,
                     name: res.data.name[locale],
