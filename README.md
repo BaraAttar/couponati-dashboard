@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Couponati Admin Dashboard
 
-## Getting Started
+A modern, responsive admin dashboard for managing stores, coupons, categories, and banners. Built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework:** Next.js (App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS
+- **UI Components:** Shadcn UI (Radix Primitives)
+- **State Management:** Zustand
+- **Data Fetching:** Axios (with custom interceptors)
+- **Charts:** Recharts
+- **Icons:** Lucide React
+- **Animations:** Framer Motion
+- **Notifications:** Sonner
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Features & Gallery
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 📊 Dashboard & Analytics
+Gain insights with a comprehensive overview of platform performance.
+- **KPI Cards:** View total active stores, coupons, users, and interactions.
+- **Analytics:** Interactive area chart visualization for page views vs. actions.
+- **Top Coupons:** Filterable list of best-performing coupons (All time, Current Month, Last Month).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+<img src="./public/screenshots/dashboard-overview.png" width="800" alt="Dashboard Overview" />
 
-## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+### 🏪 Store Management
+Efficiently manage store data with advanced table features.
+- **CRUD Operations:** Create, Read, Update, and Delete stores.
+- **Search & Pagination:** Server-side search and pagination.
+- **Store Details:** Dedicated view for store metadata and associated coupons.
+- **Status Indicators:** Visual cues for active/inactive states.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+<img src="./public/screenshots/stores-table.png" width="800" alt="Stores Table" />
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+### 📝 Bilingual Forms
+Designed for content management in multiple languages.
+- **Multi-language Support:** Dedicated input fields for Arabic and English names/descriptions.
+- **Form Handling:** Controlled inputs with validation and loading states.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<img src="./public/screenshots/category-form.png" width="300" alt="Create Category Form" />
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+### 🎟️ Coupon Management
+- **Store-specific Coupons:** Create and manage coupons directly within a store's context.
+- **Coupon Controls:** Set discount percentages, expiry dates, usage counts, and active status.
+- **Clipboard:** Quick copy functionality for coupon codes.
+
+### 📂 Category & Banner Management
+- **Category Visualization:** View categories and their associated store counts.
+- **Banner Carousel:** Manage promotional banners (Image URL, Target Link, Order).
+- **Image Zoom:** Built-in click-to-zoom functionality for banner previews.
+
+### 🔐 Authentication & Security
+- **Admin Login/Register:** Secure authentication using JWT.
+- **Middleware Protection:** Route protection via `proxy.ts` to validate tokens.
+- **Persisted Session:** Auth state persistence using Zustand.
+
+## 🛠️ Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/BaraAttar/couponati-dashboard.git
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # or
+   yarn install
+   # or
+   pnpm install
+   ```
+
+3. **Set up Environment Variables:**
+   Create a `.env.local` file in the root directory:
+
+   ```env
+   NEXT_PUBLIC_API_URL=http://localhost:3000
+   JWT_SECRET=your_jwt_secret_here
+   ```
+
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+
+## 📂 Project Structure
+
+- **`src/app`**: Next.js App Router pages and layouts.
+- **`src/app/features`**: Feature-based architecture (Auth, Stores, Coupons, Banners, Dashboard). Each feature contains its own components, hooks, services, and types.
+- **`src/components/ui`**: Reusable UI components (Shadcn UI).
+- **`src/proxy.ts`**: Middleware logic for route protection and token verification.
+- **`src/lib`**: Utility functions (`cn`, utils).
+
+## 🎨 UI/UX Details
+
+- **Responsive Sidebar:** Collapsible sidebar for navigation.
+- **Skeleton Loading:** Custom loading skeletons for tables and forms.
+- **Dark/Light Mode:** Support via Tailwind config (class strategy).
